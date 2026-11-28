@@ -54,7 +54,7 @@
 <script>
 /* SETUP: Replace this with your WhatsApp number in international format, digits only, e.g. 91XXXXXXXXXX. Keep quotes. */
 const WHATSAPP_NUMBER = "916205494781";
-const SHOP_ADDRESS = "";
+const SHOP_ADDRESS = "Adityapur, Sher-e-Punjab, Thana Road, Near Bharat Petroleum, Jamshedpur, Jharkhand, India";
 function whatsapp(message){if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)||WHATSAPP_NUMBER.includes("X")){alert("WhatsApp number has not been configured yet. Please add the shop number in index.html first.");return;}const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);window.location.href=url;}
 function searchProducts(){const q=document.getElementById('search').value.toLowerCase().trim();document.querySelectorAll('.product').forEach(el=>{const text=(el.innerText+' '+(el.dataset.search||'')).toLowerCase();el.style.display=!q||text.includes(q)?'':'none';});document.querySelectorAll('.category').forEach(el=>{el.style.display=!q||el.innerText.toLowerCase().includes(q)?'':'none';});if(q){const target=document.querySelector('#usedphones .product:not([style*="display: none"]), #accessories .product:not([style*="display: none"]), #services');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}}
 document.getElementById('search').addEventListener('input',searchProducts);
